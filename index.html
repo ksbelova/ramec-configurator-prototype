@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Конфигуратор оборудования РАМЭК-ВС — демонстрационный прототип</title>
+    <meta name="description" content="Демонстрационный прототип конфигуратора персональных компьютеров: подбор компонентов, расчёт РРЦ и выгрузка спецификации в PDF.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+
+
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="logo.png" alt="РАМЭК" class="logo">
+            <h1>Конфигуратор оборудования РАМЭК</h1>
+        </div>
+        
+        <p class="demo-note">Демонстрационный прототип для портфолио. Цены условные, совместимость ограничена правилами демонстрационного набора данных. Не является официальным сервисом РАМЭК-ВС.</p>
+        <div id="custom-tab" class="tab-content active">
+            <h2>Сборка конфигурации с нуля</h2>
+            <div class="form-group">
+                <label for="case-select">Корпус:</label>
+                <select id="case-select" class="form-control">
+                    <option value="">-- Выберите корпус --</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="motherboard-select">Материнская плата:</label>
+                <select id="motherboard-select" class="form-control" disabled>
+                    <option value="">-- Сначала выберите корпус --</option>
+                </select>
+                <div class="quantity-control">
+                    <button id="mb-decrease" type="button" aria-label="Уменьшить количество материнских плат">-</button>
+                    <span id="mb-quantity">1</span>
+                    <button id="mb-increase" type="button" aria-label="Увеличить количество материнских плат">+</button>
+                </div>
+            </div>
+            
+            <div id="custom-options" style="display: none;">
+                <div class="form-group">
+                    <label for="cpu-select">Процессор:</label>
+                    <select id="cpu-select" class="form-control">
+                        <option value="">-- Выберите процессор --</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="ram-select">Оперативная память:</label>
+                    <select id="ram-select" class="form-control">
+                        <option value="">-- Выберите объем памяти --</option>
+                    </select>
+                    <div class="quantity-control">
+                        <button id="ram-decrease" type="button" aria-label="Уменьшить количество модулей памяти">-</button>
+                        <span id="ram-quantity">1</span>
+                        <button id="ram-increase" type="button" aria-label="Увеличить количество модулей памяти">+</button>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="storage-select">Накопитель:</label>
+                    <select id="storage-select" class="form-control">
+                        <option value="">-- Выберите накопитель --</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cooler-select">Кулер:</label>
+                    <select id="cooler-select" class="form-control">
+                        <option value="">-- Выберите кулер --</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="psu-select">Блок питания:</label>
+                    <select id="psu-select" class="form-control">
+                        <option value="">-- Выберите блок питания --</option>
+                    </select>
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <label>
+                        <input type="checkbox" id="wifi-checkbox"> Wi-Fi модуль
+                    </label>
+                    <label>
+                        <input type="checkbox" id="bt-checkbox"> Bluetooth модуль
+                    </label>
+                </div>
+                
+                <div class="form-group">
+                    <label for="warranty-select">Гарантия:</label>
+                    <select id="warranty-select" class="form-control">
+                        <option value="1">1 год</option>
+                        <option value="3" selected>3 года</option>
+                        <option value="5">5 лет</option>
+                    </select>
+                </div>
+                
+                <div class="result-section">
+                    <h3>Итоговая конфигурация</h3>
+                    <div id="custom-result-name" class="result-name" aria-live="polite"></div>
+                    <p id="result-status" role="status">Выберите все обязательные компоненты.</p>
+                    
+                    <div class="price-section">
+                        <div class="price-row">
+                            <span>Рекомендуемая розничная цена (РРЦ):</span>
+                            <span id="rrc-price" class="price-value attention"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="export-buttons">
+                        <button id="custom-export-pdf" class="export-btn" disabled>Экспорт в PDF</button>
+                    </div>
+                </div>
+            </div>
+            <div class="reset-actions"><button id="custom-reset" class="export-btn secondary" type="button">Сбросить конфигурацию</button></div>
+        </div>
+    </div>
+    
+    <script src="pdf.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
